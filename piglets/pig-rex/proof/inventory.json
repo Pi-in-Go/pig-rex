@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "upstream": {
+    "name": "pig-rex",
+    "version": "0.1.0",
+    "repoUrl": "https://github.com/Pi-in-Go/pig-rex",
+    "commit": "0.1.0",
+    "extractedAt": "2026-12-05",
+    "extractor": "pig-rex-piglet-audit"
+  },
+  "items": [
+    {
+      "id": "lifecycle:inert_outside_rex",
+      "category": "lifecycle",
+      "name": "inert_outside_rex",
+      "description": "Registers no handlers or tools and invokes no commands when REX_BLOCK is unset/empty or rex CLI is absent from PATH",
+      "upstreamRef": "components/rex/extensions/rex/extension.go",
+      "required": true,
+      "tags": [
+        "lifecycle"
+      ]
+    },
+    {
+      "id": "runtime:async_whoami_probe",
+      "category": "runtime",
+      "name": "async_whoami_probe",
+      "description": "Runs `rex whoami --autostart=false --json` asynchronously on session_start with bounded deadline and clean shutdown cancellation",
+      "upstreamRef": "components/rex/extensions/rex/extension.go",
+      "required": true,
+      "tags": [
+        "runtime"
+      ]
+    },
+    {
+      "id": "prompt:rex_context_section",
+      "category": "prompt",
+      "name": "rex_context_section",
+      "description": "Formats session, tab/window, and pane location from whoami JSON and injects the dedicated rex_context system prompt section on before_agent_start",
+      "upstreamRef": "components/rex/extensions/rex/extension.go",
+      "required": true,
+      "tags": [
+        "prompt"
+      ]
+    },
+    {
+      "id": "runtime:fallback_and_retry",
+      "category": "runtime",
+      "name": "fallback_and_retry",
+      "description": "Emits safe fallback text on timeout, malformed JSON, non-zero exit, or missing pane ID, and retries on next session_start or after cooldown",
+      "upstreamRef": "components/rex/extensions/rex/extension.go",
+      "required": true,
+      "tags": [
+        "resilience"
+      ]
+    },
+    {
+      "id": "host:osc_program_status_resume",
+      "category": "host",
+      "name": "osc_program_status_resume",
+      "description": "Program status (OSC 7501) and program resume (OSC 7577) are handled natively by the PiG host",
+      "upstreamRef": "components/rex/extensions/rex/extension.go",
+      "required": true,
+      "tags": [
+        "host"
+      ]
+    }
+  ]
+}

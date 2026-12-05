@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "agent": "pig-rex",
+  "inventoryFile": "inventory.json",
+  "entries": [
+    {
+      "id": "lifecycle:inert_outside_rex",
+      "status": "PORTED",
+      "code": [
+        {
+          "file": "components/rex/extensions/rex/extension.go",
+          "symbol": "newExtension"
+        }
+      ],
+      "proofCases": [
+        "e2e/pig-rex-inert-outside-rex"
+      ],
+      "unitTests": [
+        {
+          "file": "components/rex/extensions/rex/extension_test.go",
+          "symbol": "TestInertWhenRexBlockUnsetOrEmpty"
+        },
+        {
+          "file": "components/rex/extensions/rex/extension_test.go",
+          "symbol": "TestInertWhenRexAbsentFromPath"
+        }
+      ]
+    },
+    {
+      "id": "runtime:async_whoami_probe",
+      "status": "PORTED",
+      "code": [
+        {
+          "file": "components/rex/extensions/rex/extension.go",
+          "symbol": "startProbe"
+        },
+        {
+          "file": "components/rex/extensions/rex/extension.go",
+          "symbol": "probeWhoami"
+        },
+        {
+          "file": "components/rex/extensions/rex/extension.go",
+          "symbol": "stop"
+        }
+      ],
+      "unitTests": [
+        {
+          "file": "components/rex/extensions/rex/extension_test.go",
+          "symbol": "TestSessionStartAsyncProbeNonBlockingAndSecondRunReceivesResult"
+        },
+        {
+          "file": "components/rex/extensions/rex/extension_test.go",
+          "symbol": "TestSessionShutdownDuringSlowProbeAllowsNextSessionStartToProbeAgain"
+        }
+      ]
+    },
+    {
+      "id": "prompt:rex_context_section",
+      "status": "PORTED",
+      "code": [
+        {
+          "file": "components/rex/extensions/rex/extension.go",
+          "symbol": "formatWhoami"
+        },
+        {
+          "file": "components/rex/extensions/rex/extension.go",
+          "symbol": "setContextSection"
+        }
+      ],
+      "unitTests": [
+        {
+          "file": "components/rex/extensions/rex/extension_test.go",
+          "symbol": "TestWhoamiSessionTabAndPane"
+        },
+        {
+          "file": "components/rex/extensions/rex/extension_test.go",
+          "symbol": "TestWhoamiSessionAndPaneWithoutWindowID"
+        },
+        {
+          "file": "components/rex/extensions/rex/extension_test.go",
+          "symbol": "TestSetContextSectionHandlesMissingPromptOptions"
+        }
+      ]
+    },
+    {
+      "id": "runtime:fallback_and_retry",
+      "status": "PORTED",
+      "code": [
+        {
+          "file": "components/rex/extensions/rex/extension.go",
+          "symbol": "contextLine"
+        },
+        {
+          "file": "components/rex/extensions/rex/extension.go",
+          "symbol": "startProbeLocked"
+        }
+      ],
+      "unitTests": [
+        {
+          "file": "components/rex/extensions/rex/extension_test.go",
+          "symbol": "TestWhoamiMissingPaneIDEmitsUnknownPaneFallback"
+        },
+        {
+          "file": "components/rex/extensions/rex/extension_test.go",
+          "symbol": "TestWhoamiSlowTimesOutCleanlyWithNoAnswerFallback"
+        },
+        {
+          "file": "components/rex/extensions/rex/extension_test.go",
+          "symbol": "TestWhoamiGarbageAndNonZeroExitEmitNoAnswerFallback"
+        },
+        {
+          "file": "components/rex/extensions/rex/extension_test.go",
+          "symbol": "TestFailedProbeRetriesOnNextSessionStart"
+        },
+        {
+          "file": "components/rex/extensions/rex/extension_test.go",
+          "symbol": "TestTimedOutProbeRetriesAfterCooldownOnBeforeAgentStart"
+        }
+      ]
+    },
+    {
+      "id": "host:osc_program_status_resume",
+      "status": "HOST",
+      "hostRef": "PiG host OSC 7501/7577 terminal integration",
+      "why": "PiG host natively emits OSC 7501 program status and OSC 7577 program resume sequences; pig-rex intentionally registers no duplicate status/resume hooks."
+    }
+  ]
+}
