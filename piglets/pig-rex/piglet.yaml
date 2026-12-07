@@ -4,6 +4,7 @@ name: pig-rex
 description: "PiG for the Rex terminal multiplexer: injects session and pane context at startup and bundles the pigpen-rex Skill."
 release:
   version: 0.1.0
+  changelog: ./CHANGELOG.md
 build:
   targets: [linux/amd64, linux/arm64, darwin/arm64, darwin/amd64, windows/amd64]
   extensionRealization: fused
@@ -21,3 +22,10 @@ skills:
 discovery:
   extensions: [user, workspace]
   skills: [user, workspace]
+
+settings:
+  quietStartup: header
+  startupNoticeStyle: framed
+  startupChangelogMode: summary
+  autocompleteStyle: modern
+  autocompleteMaxVisible: 10
