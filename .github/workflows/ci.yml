@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  PIG_COMMIT: '50547432fcddac13ed8d0c0300007b7d347ec3ba' # PiG feat/piglet-lock
+  PIG_COMMIT: 'e7186534c817a2fde1c085338335a1b5064af8c0' # PiG feat/piglet-lock
 
 jobs:
   verify:
@@ -56,11 +56,16 @@ jobs:
           go 1.26.0
           use (
             $PWD/components/rex/extensions/rex
+            $PWD/piglets/pig-rex/frontend
           )
           replace github.com/MichaelKinsy/PiG/extensions/sdk => $PWD/.pig-src/extensions/sdk
           EOF
           GOWORK="$WORK_DIR/go.work" go -C components/rex/extensions/rex vet ./...
           GOWORK="$WORK_DIR/go.work" go -C components/rex/extensions/rex test -count=1 -race ./...
+          GOWORK="$WORK_DIR/go.work" GOOS=windows GOARCH=amd64 go -C components/rex/extensions/rex vet ./...
+          GOWORK="$WORK_DIR/go.work" go -C piglets/pig-rex/frontend vet ./...
+          GOWORK="$WORK_DIR/go.work" GOOS=windows GOARCH=amd64 go -C piglets/pig-rex/frontend vet ./...
+          GOWORK="$WORK_DIR/go.work" go -C piglets/pig-rex/frontend test -count=1 -race ./...
 
       - name: Build PiG
         run: |
