@@ -1,0 +1,5 @@
+{"id": "host:osc_program_status_resume", "area": "host", "title": "osc_program_status_resume", "tier": "host-provided"}
+{"id": "lifecycle:inert_outside_rex", "area": "lifecycle", "title": "inert_outside_rex", "tier": "runtime-proven"}
+{"id": "prompt:rex_context_section", "area": "prompt", "title": "rex_context_section", "tier": "unit-proven"}
+{"id": "runtime:async_whoami_probe", "area": "runtime", "title": "async_whoami_probe", "tier": "unit-proven"}
+{"id": "runtime:fallback_and_retry", "area": "runtime", "title": "fallback_and_retry", "tier": "unit-proven"}
